@@ -1,15 +1,18 @@
-function calcularEmissaoCO2(kmEfetivo, transporte) {
+import { FATORES_EMISSAO } from "./emission_factors.js";
+
+export function calcularEmissaoCO2(distanciaKm, transporte) {
   const fator = FATORES_EMISSAO[transporte];
 
   if (fator === undefined) {
-    throw new Error("Fator de emissão não definido para: " + transporte);
+    throw new Error("Transporte inválido");
   }
 
-  const kgCO2 = kmEfetivo * fator;
+  if (typeof distanciaKm !== "number" || distanciaKm <= 0) {
+    return { kgCO2: 0, gramasCO2: 0 };
+  }
 
-  return {
-    kgCO2: Number(kgCO2.toFixed(2)),
-    gramasCO2: Number((kgCO2 * 1000).toFixed(0))
-  };
+  const kgCO2 = distanciaKm * fator;
+  const gramasCO2 = kgCO2 * 1000;
+
+  return { kgCO2, gramasCO2 };
 }
-
