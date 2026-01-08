@@ -115,3 +115,37 @@ function animateComparacao() {
   });
 }
 
+//sobre
+function mostrarSobre() {
+  const div = document.getElementById("sobre");
+  let html = `
+    <div class="sobre-card">
+      <h2>Sobre o Carbon Calculator</h2>
+      <p>O Carbon Calculator é uma ferramenta desenvolvida para ajudar usuários a estimar as emissões de CO₂ associadas às suas viagens utilizando diferentes meios de transporte. Nosso objetivo é promover a conscientização sobre o impacto ambiental do transporte e incentivar escolhas mais sustentáveis.</p>
+      <p>Desenvolvido por Júlio Siqueira, este projeto é open-source e está disponível no GitHub. Sinta-se à vontade para contribuir ou sugerir melhorias!</p>
+      <p>Para mais informações, visite nossa página no <a href="https://github.com/juliosiqueira/carbon-calculator" target="_blank" rel="noopener">GitHub</a>.</p>
+    </div>
+  `;
+  div.innerHTML = html;
+}
+
+// adiciona listener para o link "Sobre" e trata hash na URL
+document.addEventListener('DOMContentLoaded', () => {
+  const link = document.getElementById('link-sobre') || document.querySelector('a[href="#sobre"]') || document.querySelector('a[href="sobre"]');
+  if (link) {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      mostrarSobre();
+      const div = document.getElementById('sobre');
+      if (div) div.scrollIntoView({ behavior: 'smooth' });
+      try { history.replaceState(null, '', '#sobre'); } catch (err) { /* ignore */ }
+    });
+  }
+
+  if (location.hash === '#sobre') {
+    mostrarSobre();
+    const div = document.getElementById('sobre');
+    if (div) div.scrollIntoView();
+  }
+});
+

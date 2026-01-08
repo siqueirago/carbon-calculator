@@ -202,6 +202,12 @@ input[type="number"] {
   font-weight: 700;
   text-align: center;
 }
+#resultado span {
+  display: block;
+  margin-top: 6px;
+  font-weight: 600;
+  color: var(--muted);
+}
 /* ===========================
    COMPARAÇÃO
 =========================== */
@@ -226,6 +232,7 @@ input[type="number"] {
 .progress-fill.p-yellow { background: linear-gradient(90deg,#f9a825,#ffee58) }
 .progress-fill.p-orange { background: linear-gradient(90deg,#ff9800,#ffb74d) }
 .progress-fill.p-red { background: linear-gradient(90deg,#d32f2f,#ef5350) }
+
 
 @media (min-width:600px) {
   .comparacao-grid { grid-template-columns: repeat(2,1fr) }
@@ -270,6 +277,28 @@ input[type="number"] {
 @media (min-width: 600px) {
   .resultado-card { flex-direction: row; justify-content: space-between; padding: 16px 20px }
   .resultado-valor { font-size: 1.8rem }
+}
+
+/* ===========================
+   SOBRE SECTION
+/* ===========================
+
+#sobre {
+  margin-top: 20px;
+  padding: 14px;
+  background: #f7fff8;
+  border-radius: 10px;
+  border: 1px solid rgba(46,125,50,0.12);
+}
+
+#sobre h2 {
+  color: var(--accent);
+  font-size: 1.2rem;
+  margin-top: 0;
+}
+#sobre p {
+  color: var(--muted);
+  line-height: 1.5;
 }
 
 /* ===========================
@@ -320,6 +349,8 @@ input[type="number"] {
   }
 }
 
+
+
 /* ===========================
    ACCESSIBILITY
 =========================== */
@@ -368,6 +399,8 @@ button:focus {
 .footer-nav a:hover {
   text-decoration: underline;
 }
+
+
 
 @media (min-width: 600px) {
   .footer-inner {

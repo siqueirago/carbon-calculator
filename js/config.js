@@ -6,7 +6,7 @@ const OPENROUTE_API_KEY = "eyJvcmciOiI1YjNjZTM1OTc4NTExMTAwMDFjZjYyNDgiLCJpZCI6I
 // Fatores de emissão de CO2 em kg por km para diferentes meios de transporte.
 const FATORES_EMISSAO = {
   bicicleta: 0.0,        // zero emissão direta 
-  carro: 0.12,          // carro médio a combustão (≈ 120 g/km)
-  onibus: 0.089,         // ônibus urbano por passageiro (≈ 89 g/km)
-  caminhao: 0.96         // caminhão pesado (carga) (≈ 960 g/km)
+  carro: 0.192,         // carro médio (≈ 192 g/km por passageiro)
+  onibus: 0.105,        // ônibus urbano (≈ 105 g/km por passageiro)
+  caminhao: 0.96     // caminhão pesado (carga) (≈ 960 g/km)
 };
