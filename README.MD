@@ -14,7 +14,7 @@ Uma aplicação web interativa que calcula e compara a **emissão estimada de CO
 - 🎯 Interface simples, responsiva e didática
 - ⚠️ Aviso visual quando a distância for estimada
 
-## Recursos implementados
+## 🧰 Recursos implementados
 
 - Comparação de emissões entre transportes com cartão visual para cada modo
 - Barras de progresso color-coded (verde/amarelo/laranja/vermelho) mostrando percentual vs `carro` (carro = 100%)
@@ -46,8 +46,8 @@ Uma aplicação web interativa que calcula e compara a **emissão estimada de CO
 │ └── img_02.png
 │
 ├── js/
-  ├── app.js 
-  ├── calculator.js # Cálculo de CO₂
+│ ├── app.js 
+│ ├── calculator.js # Cálculo de CO₂
 │ ├── config.js # API Key
 │ ├── routes_data.js # Geocoding + rotas + fallback
 │ ├── test_api.js # 
@@ -69,7 +69,7 @@ Uma aplicação web interativa que calcula e compara a **emissão estimada de CO
 - Layout mobile-first com media queries para tablet e desktop.
 - Controles acessíveis (foco, labels), e cores com contraste razoável.
 
-🌱 ## Impacto Ambiental
+## 🌱 Impacto Ambiental
 
 Este projeto visa:
 
@@ -83,11 +83,11 @@ Este projeto visa:
 - Mantenha `calculator.js` com funções puras para facilitar testes.
 
 
-👨‍💻 ## Autor
+## 👨‍💻  Autor
 
 Projeto desenvolvido com foco em engenharia, sustentabilidade e impacto real.
 Se este projeto te ajudou ou inspirou, ⭐ deixe uma estrela no repositório!
 
-📄 ## Licença
+## 📄 Licença
 
 - Este projeto é livre para fins educacionais e de estudo.
