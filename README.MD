@@ -38,6 +38,7 @@ A aplicação tem como **objetivo principal ajudar pessoas e organizações a es
 
 ## 📦 Estrutura do Projeto
 
+``
 📁 projeto/
 │
 ├── index.html
@@ -58,6 +59,7 @@ A aplicação tem como **objetivo principal ajudar pessoas e organizações a es
 │
 ├── server.js
 └── README.md
+``
 
 ## 🧪 Uso
 
