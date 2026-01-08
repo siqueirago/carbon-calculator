@@ -4,6 +4,10 @@
 
 Uma aplicação web interativa que calcula e compara a **emissão estimada de CO₂** entre diferentes meios de transporte, utilizando **rotas reais via OpenRouteService** e **fallback matemático inteligente** quando a API não está disponível.
 
+Este projeto foi desenvolvido como parte do **Bootcamp da [DIO](https://web.dio.me/home) – GitHub Copilot: Código na Prática**, com foco em aplicar conceitos reais de desenvolvimento de software, integração com APIs externas e boas práticas de código, utilizando o GitHub Copilot como apoio no processo de criação.
+
+A aplicação tem como **objetivo principal ajudar pessoas e organizações a estimarem as emissões de CO₂ geradas por diferentes meios de transporte**, promovendo maior conscientização ambiental e incentivando escolhas mais sustentáveis no dia a dia.
+
 ## 🚀 Funcionalidades
 
 - 📍 **Cálculo automático de distância** entre duas cidades
@@ -34,29 +38,26 @@ Uma aplicação web interativa que calcula e compara a **emissão estimada de CO
 
 ## 📦 Estrutura do Projeto
 
-````
 📁 projeto/
 │
 ├── index.html
-├── css/
-│ └── style.css
+📁 css/
+│  └── style.css
 │
-├── images/
-│ ├── img_01.png
-│ └── img_02.png
+📁 images/
+│  ├── img_01.png
+│  └── img_02.png
 │
-├── js/
-│ ├── app.js 
-│ ├── calculator.js # Cálculo de CO₂
-│ ├── config.js # API Key
-│ ├── routes_data.js # Geocoding + rotas + fallback
-│ ├── test_api.js # 
-│ └── ui.js # Interface e interações
+📁 js/
+│  ├── app.js
+│  ├── calculator.js # Cálculo de CO₂
+│  ├── config.js # API Key
+│  ├── routes_data.js # Geocoding + rotas + fallback
+│  ├── test_api.js
+│  └── ui.js # Interface e interações
 │
 ├── server.js
 └── README.md
-
-````
 
 ## 🧪 Uso
 
@@ -82,8 +83,7 @@ Este projeto visa:
 - Para adicionar novos transportes, ajuste `FATORES_EMISSAO` em `js/config.js` e garanta que `routes_data.getPerfil()` suporte o perfil desejado.
 - Mantenha `calculator.js` com funções puras para facilitar testes.
 
-
-## 👨‍💻  Autor
+## 👨‍💻 Autor
 
 Projeto desenvolvido com foco em engenharia, sustentabilidade e impacto real.
 Se este projeto te ajudou ou inspirou, ⭐ deixe uma estrela no repositório!
