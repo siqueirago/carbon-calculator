@@ -32,7 +32,7 @@ Uma aplicação web interativa que calcula e compara a **emissão estimada de CO
 - **Geocoding + Directions V2**
 - **GitHub Copilot**
 
-## Estrutura do projeto
+## 📦 Estrutura do Projeto
 
 ````
 📁 projeto/
@@ -41,59 +41,53 @@ Uma aplicação web interativa que calcula e compara a **emissão estimada de CO
 ├── css/
 │ └── style.css
 │
+├── images/
+│ ├── img_01.png
+│ └── img_02.png
+│
 ├── js/
+  ├── app.js 
+  ├── calculator.js # Cálculo de CO₂
 │ ├── config.js # API Key
 │ ├── routes_data.js # Geocoding + rotas + fallback
-│ ├── emissao.js # Cálculo de CO₂
+│ ├── test_api.js # 
 │ └── ui.js # Interface e interações
 │
+├── server.js
 └── README.md
 
 ````
 
-- `index.html` — página principal
-- `server.js` — servidor Express (serve arquivos estáticos e endpoints `/api/geocode` e `/api/directions`)
-- `package.json` — dependências e scripts
-- `css/style.css` — estilos e responsividade
-- `js/`
-  - `app.js` — bindings do front-end (eventos, chamadas a `routes_data`)
-  - `calculator.js` — lógica de cálculo de emissões (`calcularEmissaoCO2`)
-  - `config.js` — chave da API e fatores de emissão
-  - `routes_data.js` — geocoding/directions + fallback por haversine
-  - `ui.js` — renderização do resultado e comparação
-  - `test_api.js` — exemplos/testes
-
-
-
-## Uso
+## 🧪 Uso
 
 - Preencha `Origem` e `Destino` e escolha um transporte.
 - Clique em `Calcular Emissão` para ver o resultado principal.
 - Clique em `Comparar Transportes` para ver os cartões com emissões por modo, percentual vs `carro` e barras coloridas.
 
-## Design e acessibilidade
+## 🎨 Design e acessibilidade
 
 - Layout mobile-first com media queries para tablet e desktop.
 - Controles acessíveis (foco, labels), e cores com contraste razoável.
 
-## Desenvolvimento
+🌱 ## Impacto Ambiental
+
+Este projeto visa:
+
+- Conscientização ambiental
+- Educação sobre mobilidade sustentável
+- Apoio à tomada de decisão baseada em dados
+
+## 🧩 Desenvolvimento
 
 - Para adicionar novos transportes, ajuste `FATORES_EMISSAO` em `js/config.js` e garanta que `routes_data.getPerfil()` suporte o perfil desejado.
 - Mantenha `calculator.js` com funções puras para facilitar testes.
 
-## Testes
 
-- Use `test_api.js` para chamadas de teste e validação básica.
+👨‍💻 ## Autor
 
+Projeto desenvolvido com foco em engenharia, sustentabilidade e impacto real.
+Se este projeto te ajudou ou inspirou, ⭐ deixe uma estrela no repositório!
 
-## Licença
+📄 ## Licença
 
-- Defina a licença desejada (ex.: MIT) no repositório.
-
-## Contato
-
-- Abra uma issue para dúvidas ou sugestões.
-
----
-
-Atualizado com novas funcionalidades: comparação, barras color-coded e melhoria da UI.
+- Este projeto é livre para fins educacionais e de estudo.
