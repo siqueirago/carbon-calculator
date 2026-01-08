@@ -1,16 +1,20 @@
-﻿# Carbon Calculator
+﻿# 🌱 Calculadora de Emissão de CO₂ por Transporte
 
 ## Visão Geral
 
-Aplicação simples (HTML/CSS/JS + Node.js) para estimar a emissão de CO₂ por viagem e comparar modos de transporte.
+Uma aplicação web interativa que calcula e compara a **emissão estimada de CO₂** entre diferentes meios de transporte, utilizando **rotas reais via OpenRouteService** e **fallback matemático inteligente** quando a API não está disponível.
 
-Principais características:
+## 🚀 Funcionalidades
 
-- Cálculo de emissões baseado em km e fatores por transporte
-- UI responsiva com visualizações e comparações
-- Proxy de rotas/geocoding via `server.js` (OpenRouteService)
+- 📍 **Cálculo automático de distância** entre duas cidades
+- 🗺️ Integração com **OpenRouteService (Directions + Geocoding)**
+- 🧮 **Fallback por Haversine** (linha reta) quando a API falha
+- 🌍 **Cálculo de emissão de CO₂** por tipo de transporte
+- 🔄 **Comparação entre transportes** (bicicleta, carro, ônibus, caminhão)
+- 🎯 Interface simples, responsiva e didática
+- ⚠️ Aviso visual quando a distância for estimada
 
-## Novos recursos implementados
+## Recursos implementados
 
 - Comparação de emissões entre transportes com cartão visual para cada modo
 - Barras de progresso color-coded (verde/amarelo/laranja/vermelho) mostrando percentual vs `carro` (carro = 100%)
@@ -18,7 +22,34 @@ Principais características:
 - Switch estilizado para inserir distância manualmente
 - Resultado principal formatado em cartão com destaque e nota
 
+## 🛠️ Tecnologias Utilizadas
+
+- **HTML5**
+- **CSS3**
+- **JavaScript (Vanilla)**
+- **OpenRouteService API**
+- **Fetch API**
+- **Geocoding + Directions V2**
+- **GitHub Copilot**
+
 ## Estrutura do projeto
+
+````
+📁 projeto/
+│
+├── index.html
+├── css/
+│ └── style.css
+│
+├── js/
+│ ├── config.js # API Key
+│ ├── routes_data.js # Geocoding + rotas + fallback
+│ ├── emissao.js # Cálculo de CO₂
+│ └── ui.js # Interface e interações
+│
+└── README.md
+
+````
 
 - `index.html` — página principal
 - `server.js` — servidor Express (serve arquivos estáticos e endpoints `/api/geocode` e `/api/directions`)
@@ -32,25 +63,7 @@ Principais características:
   - `ui.js` — renderização do resultado e comparação
   - `test_api.js` — exemplos/testes
 
-## Instalação e execução (local)
 
-1. Instale dependências:
-
-```bash
-npm install
-```
-
-2. Inicie o servidor (usa porta `3000` por padrão):
-
-```bash
-node server.js
-# ou, para um servidor estático rápido (sem proxy):
-npx http-server -c-1 .
-```
-
-3. Abra no navegador: `http://localhost:3000`
-
-> Observação: para o proxy de rotas/geocoding funcionar, defina a variável de ambiente `OPENROUTE_API_KEY` ou atualize `js/config.js` com sua chave.
 
 ## Uso
 
@@ -72,9 +85,6 @@ npx http-server -c-1 .
 
 - Use `test_api.js` para chamadas de teste e validação básica.
 
-## Contribuição
-
-- Fork → branch com feature → pull request. Documente alterações e atualize este README.
 
 ## Licença
 

@@ -10,6 +10,8 @@
    UTILIDADES
 =========================== */
 
+// Função de espera (delay)
+
 function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
@@ -21,6 +23,8 @@ function toRad(deg) {
 /* ===========================
    PERFIS DE ROTA POR TRANSPORTE
 =========================== */
+
+// Mapear tipos de transporte para perfis OpenRouteService
 
 function getPerfil(transporte) {
   switch (transporte) {
@@ -39,6 +43,8 @@ function getPerfil(transporte) {
 /* ===========================
    AJUSTES DE DISTÂNCIA
 =========================== */
+
+// Fatores de ajuste baseados em estudos de rotas reais
 
 function fatorAjustePorTransporte(transporte) {
   switch (transporte) {
@@ -65,6 +71,7 @@ function distanciaEfetivaParaEmissao(km, transporte) {
 /* ===========================
    GEOCODING
 =========================== */
+// Obter coordenadas (lat, lon) de uma cidade usando OpenRouteService
 
 async function obterCoordenadas(cidade) {
   if (!cidade) {
@@ -109,6 +116,7 @@ async function obterCoordenadas(cidade) {
 /* ===========================
    CÁLCULO DE DISTÂNCIA
 =========================== */
+// Calcular distância entre duas cidades usando OpenRouteService
 
 async function calcularDistancia(origem, destino, transporte) {
   if (!OPENROUTE_API_KEY) {
@@ -171,6 +179,7 @@ async function calcularDistancia(origem, destino, transporte) {
   /* ===========================
      FALLBACK HAVERSINE
   =========================== */
+  // Calcular distância em linha reta (Haversine) como fallback
 
   const R = 6371; // raio da Terra (km)
 
