@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Emissão de CO₂</title>
+  <link rel="stylesheet" href="css/style.css" />
+
+</head>
+<body>
+
+  <div class="container">
+    <h1>🌱 CALCULARORA DE EMISSÃO DE CO₂</h1>
+    <p>Calcule as emissões de CO₂ das suas viagens e contribua para um planeta mais sustentável</p>
+
+    <label>Origem</label>
+    <input type="text" id="origem" placeholder="Digite a cidade de origem">
+
+    <label>Destino</label>
+    <input type="text" id="destino" placeholder="Digite a cidade de destino">
+
+    <label>Distância (km)</label>
+    <input type="number" id="distancia" value="0" disabled>
+    <small>A distância será preenchida automaticamente</small>
+
+    <div class="manual">
+      <label class="switch">
+        <input type="checkbox" id="manualDistancia">
+        <span class="slider" aria-hidden="true"></span>
+        <span class="switch-text">Inserir distância manualmente</span>
+      </label>
+    </div>
+
+    <h3>Meio de Transporte</h3>
+
+    <p>
+      Selecione o meio de transporte que você pretende utilizar para a viagem:
+    </p>
+
+    <div class="transportes">
+      <button data-transporte="bicicleta">🚲 Bicicleta</button>
+      <button data-transporte="carro">🚗 Carro</button>
+      <button data-transporte="onibus">🚌 Ônibus</button>
+      <button data-transporte="caminhao">🚚 Caminhão</button>
+    </div>
+
+    <div class="actions">
+      <button id="calcular">Calcular Emissão</button>
+      <button id="comparar" class="secondary">Comparar Transportes</button>
+    </div>
+
+    <div id="resultado"></div>
+    <div id="comparacao"></div>
+
+
+  </div>
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <p>© 2026 Carbon Calculator — Feito com 💚 Júlio Siqueira </p>
+      <nav class="footer-nav" aria-label="Rodapé">
+        <a href="#">Sobre</a>
+        <a href="#">Privacidade</a>
+        <a href="#">Contato</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/routes_data.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
