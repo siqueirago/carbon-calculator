@@ -77,7 +77,8 @@ document.getElementById("calcular").addEventListener("click", async () => {
         return;
       }
 
-      inputDistancia.value = "Calculando...";
+      inputDistancia.placeholder = "Calculando...";
+      inputDistancia.value = "";
 
       const result = await calcularDistancia(
         origem,

@@ -7,117 +7,86 @@
 require("dotenv").config();
 const express = require("express");
 const path = require("path");
+const cors = require("cors");
 const fetch = require("node-fetch");
-
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const OPENROUTE_API_KEY = process.env.OPENROUTE_API_KEY;
 
-/* ===========================
-   VERIFICAÇÃO DE CONFIGURAÇÃO
-=========================== */
-
-if (!OPENROUTE_API_KEY) {
-  console.warn(
-    "⚠️  OPENROUTE_API_KEY não definida no .env. As rotas não funcionarão."
-  );
-}
-
-/* ===========================
-   MIDDLEWARES
-=========================== */
-
+app.use(cors());
 app.use(express.json());
-app.use(express.static(path.join(__dirname))); // serve index.html e assets
+// Serve o front-end da pasta raiz (ou mude para 'public')
+app.use(express.static(path.join(__dirname))); 
 
-/* ===========================
-   GEOCODING
-=========================== */
-/**
- * GET /api/geocode?cidade=São%20Paulo
- */
-app.get("/api/geocode", async (req, res) => {
-  const cidade = req.query.cidade;
-
-  if (!cidade) {
-    return res.status(400).json({ error: "Parâmetro 'cidade' é obrigatório" });
-  }
-
-  if (!OPENROUTE_API_KEY) {
-    return res.status(500).json({ error: "API Key não configurada no servidor" });
-  }
-
-  const url = `https://api.openrouteservice.org/geocode/search?text=${encodeURIComponent(
-    cidade
-  )}`;
-
-  try {
-    const response = await fetch(url, {
-      headers: {
-        Authorization: OPENROUTE_API_KEY
-      }
-    });
-
-    const body = await response.text();
-    res.status(response.status).type("application/json").send(body);
-
-  } catch (error) {
-    res.status(502).json({
-      error: "Erro ao acessar serviço de geocoding",
-      detail: error.message
-    });
-  }
-});
-
-/* ===========================
-   DIRECTIONS
-=========================== */
-/**
- * POST /api/directions
- * body: { profile, coordinates }
- */
 app.post("/api/directions", async (req, res) => {
-  const { profile, coordinates } = req.body;
+  const { coordinates, profile = "driving-car" } = req.body;
+  const apiKey = process.env.OPENROUTE_API_KEY;
 
-  if (!coordinates || !Array.isArray(coordinates)) {
-    return res
-      .status(400)
-      .json({ error: "Campo 'coordinates' inválido ou ausente" });
+  if (!apiKey) {
+    return res.status(500).json({ error: "API Key não configurada" });
   }
 
-  if (!OPENROUTE_API_KEY) {
-    return res.status(500).json({ error: "API Key não configurada no servidor" });
-  }
-
-  const routeProfile = profile || "driving-car";
-  const url = `https://api.openrouteservice.org/v2/directions/${routeProfile}`;
+  // Usando a URL que retorna JSON detalhado
+  const url = `https://api.openrouteservice.org/v2/directions/${profile}/json`;
 
   try {
     const response = await fetch(url, {
       method: "POST",
       headers: {
-        Authorization: OPENROUTE_API_KEY,
+        "Authorization": apiKey,
         "Content-Type": "application/json"
       },
-      body: JSON.stringify({ coordinates })
+      body: JSON.stringify({ 
+        coordinates,
+        units: "km" // Já pede a distância em quilômetros
+      })
     });
 
-    const body = await response.text();
-    res.status(response.status).type("application/json").send(body);
+    const data = await response.json();
+    
+    if (!response.ok) {
+      console.error("Erro na ORS:", data);
+      return res.status(response.status).json(data);
+    }
 
+    res.json(data);
   } catch (error) {
-    res.status(502).json({
-      error: "Erro ao acessar serviço de rotas",
-      detail: error.message
-    });
+    res.status(500).json({ error: "Erro interno no servidor" });
   }
 });
 
 /* ===========================
-   START SERVER
+   GEOCODING (Busca de coordenadas)
 =========================== */
+app.get("/api/geocode", async (req, res) => {
+  const { cidade } = req.query;
+
+  if (!cidade) {
+    return res.status(400).json({ error: "Cidade não informada" });
+  }
+
+  try {
+    // Usamos o endpoint de 'search' do OpenRouteService
+    const url = `https://api.openrouteservice.org/geocode/search?api_key=${process.env.OPENROUTE_API_KEY}&text=${encodeURIComponent(cidade)}&size=1`;
+    
+    console.log(`Buscando coordenadas para: ${cidade}`); // Log para depuração
+
+    const response = await fetch(url);
+    const data = await response.json();
+
+    if (!response.ok) {
+      console.error("Erro na API do ORS:", data); // Isso aparecerá no seu terminal do VS Code
+      return res.status(response.status).json({ error: "Erro na API externa", detail: data });
+    }
+
+    res.json(data);
+  } catch (error) {
+    // Esse log ajuda a identificar se o erro é no código (ex: fetch não instalado)
+    console.error("Erro interno no servidor:", error.message);
+    res.status(500).json({ error: "Erro ao buscar coordenadas", details: error.message });
+  }
+});
 
 app.listen(PORT, () => {
-  console.log(`🚀 Server rodando em http://localhost:${PORT}`);
+  console.log(`🚀 Servidor pronto em http://localhost:${PORT}`);
 });

@@ -61,7 +61,7 @@ export function mostrarComparacao(emissoesMap, distanciaKm) {
   const carroBase = emissoesMap.carro;
 
   let html = `
-    <h3>🌱 Comparação de emissões</h3>
+    <h3>🌱 Comparação de emissões por Transportes</h3>
 
     <div class="comparacao-legend">
       <div><span class="dot p-green"></span> Baixa</div>
